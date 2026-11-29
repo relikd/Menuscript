@@ -326,7 +326,8 @@ struct Entry {
 			for ext in ["svg", "png", "jpg", "jpeg", "gif", "ico", "icns"] {
 				let iconPath = basePath.appendingPathExtension(ext)
 				if FileManager.default.fileExists(atPath: iconPath.path) {
-					img = NSImage(contentsOf: iconPath)
+					let aliasedURL = try? URL.init(resolvingAliasFileAt: iconPath)
+					img = NSImage(contentsOf: aliasedURL ?? iconPath)
 					break
 				}
 			}
